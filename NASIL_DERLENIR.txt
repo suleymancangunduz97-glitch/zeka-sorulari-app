@@ -1,0 +1,25 @@
+ZEKA SORULARI - Android uygulaması
+==================================
+
+APK oluşturma (Android Studio):
+1. Bu ZIP'i bir klasöre çıkar.
+2. Android Studio > File > Open > "ZekaSorulari" klasörünü seç.
+3. Gradle senkronizasyonunun bitmesini bekle (ilk açılışta internetten araçları indirir).
+   Android Studio "AGP sürümünü yükselt" derse kabul edebilirsin.
+4. Build > Build App Bundle(s) / APK(s) > Build APK(s)
+5. Çıkan APK: app/build/outputs/apk/debug/app-debug.apk
+   Telefona kopyala ve yükle (bilinmeyen kaynaklara izin vermen gerekebilir).
+
+Kullanım:
+- Her sorunun kartında YouTube / Instagram / TikTok sekmeleri var.
+- "... paylaş" butonu: o platformun açıklamasını ve hashtag'lerini panoya kopyalar,
+  videoyu doğrudan o uygulamaya gönderir. Açıklama kutusuna basılı tut > Yapıştır.
+  (YouTube'da başlık için "Başlık > Kopyala" butonunu kullan.)
+- "Videoyu kaydet" / "Resmi kaydet": galeriye kaydeder (Filmler/Zeka Sorulari, Resimler/Zeka Sorulari).
+- "Yayınlandı" kutusu telefonda saklanır.
+
+Yeni soru eklemek:
+1. Videoyu   app/src/main/assets/www/videolar/zeka_sorusu_23.mp4
+2. Resmi     app/src/main/assets/www/kucuk_resimler/zeka_sorusu_23_kucuk_resim.jpg
+3. app/src/main/assets/www/data.js dosyasına yeni bir kayıt ekle (mevcut kayıtlardan birini kopyalayıp düzenle).
+4. app/build.gradle içinde versionCode'u 1 artır ve yeniden APK oluştur.

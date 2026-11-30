@@ -1,0 +1,42 @@
+name: APK derle
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: APK derle
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+          cp app/build/outputs/apk/debug/app-debug.apk ZekaSorulari.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZekaSorulari-apk
+          path: ZekaSorulari.apk
+
+      - name: Release olarak yayınla
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: Zeka Soruları v${{ github.run_number }}
+          body: Telefona indirip yükle. (Bilinmeyen kaynaklardan yüklemeye izin vermen gerekebilir.)
+          files: ZekaSorulari.apk
+          make_latest: true

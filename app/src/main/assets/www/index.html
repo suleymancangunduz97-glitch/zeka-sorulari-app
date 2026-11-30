@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeka Soruları</title>
+<style>
+:root{--bg:#17183F;--card:#22235A;--line:#34367A;--yel:#FFCD3C;--org:#FF8032;--grn:#2FCB7E;--txt:#FFFFFF;--mut:#CFCBF5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",Poppins,system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:rgba(23,24,63,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:16px 28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+h1{margin:0;font-size:22px;font-weight:800}
+h1 b{color:var(--yel)}
+.stat{color:var(--mut);font-size:14px}
+.filters{margin-left:auto;display:flex;gap:8px}
+.filters button{background:transparent;border:1px solid var(--line);color:var(--mut);padding:8px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px}
+.filters button.on{background:var(--yel);color:var(--bg);border-color:var(--yel);font-weight:700}
+main{max-width:1200px;margin:0 auto;padding:24px 20px 60px;display:grid;gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:400px minmax(0,1fr);gap:22px}
+.media{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-content:start}
+.media img,.media video{width:100%;aspect-ratio:9/16;border-radius:12px;display:block;border:1px solid var(--line);background:#000;object-fit:cover}
+.cap{font-size:12px;letter-spacing:.06em;color:var(--mut);margin-bottom:6px}
+.dl{display:block;width:100%;margin-top:8px;background:var(--org);color:#fff;border:0;padding:12px 6px;border-radius:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;min-height:44px}
+.dl[disabled]{opacity:.6}
+.share{display:block;width:100%;margin-top:14px;border:0;border-radius:14px;padding:15px;font:inherit;font-size:17px;font-weight:800;color:#fff;cursor:pointer;min-height:52px}
+.share.yt{background:#E53935}.share.ig{background:linear-gradient(90deg,#F58529,#DD2A7B,#8134AF)}.share.tk{background:#111;border:2px solid #25F4EE;box-shadow:3px 3px 0 #FE2C55}
+.sharenote{font-size:13px;color:var(--mut);margin-top:6px;text-align:center}
+.hint{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.35}
+.card.done{opacity:.55}
+.thumb img{cursor:zoom-in}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.num{background:var(--yel);color:var(--bg);font-weight:800;border-radius:999px;padding:3px 12px;font-size:13px}
+.num.hard{background:var(--org);color:#fff}
+.plan{color:var(--yel);font-weight:700;font-size:14px}
+label.chk{margin-left:auto;color:var(--mut);font-size:14px;display:flex;gap:6px;align-items:center;cursor:pointer}
+.field{margin-top:12px}
+.lab{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:5px}
+.box{background:#15163A;border:1px solid var(--line);border-radius:10px;padding:10px 12px;white-space:pre-wrap;font-size:14.5px;line-height:1.45;max-height:150px;overflow:auto}
+.title .box{font-size:18px;font-weight:700}
+.cp{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:4px 12px;cursor:pointer;font:inherit;font-size:12px;text-transform:none;letter-spacing:0}
+.cp:hover{border-color:var(--yel);color:var(--yel)}
+.cp.ok{background:var(--grn);border-color:var(--grn);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tabs{display:flex;gap:6px;margin-top:14px;border-bottom:1px solid var(--line)}
+.tabs button{background:transparent;border:0;border-bottom:3px solid transparent;color:var(--mut);padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.tabs button.on{color:var(--yel);border-bottom-color:var(--yel)}
+.pane{display:none}.pane.on{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#15163A;border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.chip:hover{border-color:var(--yel);color:var(--yel)}
+.chip.ok{background:var(--grn);border-color:var(--grn);color:#fff}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}
+#zoom img{max-height:94vh;border-radius:14px}
+@media (max-width:900px){.card{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){header{padding:12px 14px;gap:8px}h1{font-size:19px}.filters{margin-left:0;width:100%;overflow-x:auto}.filters button{flex:none;min-height:40px}main{padding:14px 10px 40px;gap:14px}.card{padding:12px}.box{font-size:15px;max-height:220px}.cp{min-height:36px;padding:6px 14px}.chip{min-height:38px}.tabs button{flex:1;min-height:44px}}
+</style>
+</head>
+<body>
+<header>
+  <h1><b>Zeka Soruları</b> · Yayın Paneli</h1>
+  <span class="stat" id="stat"></span>
+  <div class="filters"><button data-f="all">Tümü</button><button data-f="todo" class="on">Yayınlanmayanlar</button><button data-f="done">Yayınlananlar</button></div>
+</header>
+<main id="list"></main>
+<div id="zoom"><img alt=""></div>
+<script src="data.js"></script>
+<script>
+const DATA = window.DATA || [];
+const KEY = "nutz_zq_done";
+let done = {1: true, 2: true, 3: true, 4: true};
+try { done = Object.assign(done, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} };
+let filter = "todo";
+const esc = s => s.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function field(label, key, it, cls = "") {
+  return `<div class="field ${cls}"><div class="lab">${label}<button class="cp" data-n="${it.n}" data-k="${key}">Kopyala</button></div><div class="box">${esc(it[key])}</div></div>`;
+}
+function chips(label, key, it) {
+  return `<div class="field"><div class="lab">${label}<button class="cp" data-n="${it.n}" data-k="${key}">Tümünü kopyala</button></div><div class="chips">${it[key].map(h => `<button class="chip">${esc(h)}</button>`).join("")}</div></div>`;
+}
+async function copy(txt) {
+  if (window.Android) { Android.copy(txt); return; }
+  try { await navigator.clipboard.writeText(txt); }
+  catch (err) { const t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+}
+const tabState = {};
+function render() {
+  const L = document.getElementById("list"); L.innerHTML = "";
+  let c = 0;
+  DATA.forEach(it => {
+    if (done[it.n]) c++;
+    if (filter === "todo" && done[it.n]) return;
+    if (filter === "done" && !done[it.n]) return;
+    const d = document.createElement("section");
+    d.className = "card" + (done[it.n] ? " done" : "");
+    d.innerHTML = `<div class="media"><div class="thumb"><div class="cap">Küçük resim</div><img src="${it.img}" loading="lazy" alt="Zeka Sorusu #${it.n} küçük resim"><button class="dl" data-src="${it.img}" data-fn="zeka_sorusu_${it.n}_kucuk_resim.jpg">Resmi kaydet</button></div><div><div class="cap">Video</div><video src="${it.video}" poster="${it.img}" controls preload="none" playsinline></video><button class="dl" data-src="${it.video}" data-fn="zeka_sorusu_${it.n}.mp4">Videoyu kaydet</button></div></div>
+      <div><div class="top"><span class="num ${it.n >= 16 ? "hard" : ""}">#${it.n}</span><span class="plan">📅 ${it.plan}</span><label class="chk"><input type="checkbox" data-n="${it.n}" ${done[it.n] ? "checked" : ""}> Yayınlandı</label></div>
+      <div class="tabs"><button class="on" data-p="yt">YouTube</button><button data-p="ig">Instagram</button><button data-p="tk">TikTok</button></div>
+      <div class="pane on" data-p="yt"><button class="share yt" data-n="${it.n}" data-p="yt">▶ YouTube'da paylaş</button>${field("Başlık", "title", it, "title")}${field("Açıklama", "desc", it)}${field("Etiketler kutusu (virgüllü)", "tags", it)}${chips("Hashtag'ler · tıkla, tek tek kopyala", "yt_h", it)}</div>
+      <div class="pane" data-p="ig"><button class="share ig" data-n="${it.n}" data-p="ig">📸 Instagram'da paylaş</button>${field("Açıklama", "insta", it)}${chips("Hashtag'ler · tıkla, tek tek kopyala", "ig_h", it)}</div>
+      <div class="pane" data-p="tk"><button class="share tk" data-n="${it.n}" data-p="tk">🎵 TikTok'ta paylaş</button>${field("Açıklama", "tiktok", it)}${chips("Hashtag'ler · tıkla, tek tek kopyala", "tk_h", it)}</div></div>`;
+    L.appendChild(d);
+  });
+  document.getElementById("stat").textContent = `${c} / ${DATA.length} yayınlandı`;
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest(".cp");
+  if (b) {
+    const it = DATA.find(x => x.n == b.dataset.n); let txt = it[b.dataset.k]; if (Array.isArray(txt)) txt = txt.join(" ");
+    await copy(txt); const old = b.textContent;
+    b.textContent = "Kopyalandı ✓"; b.classList.add("ok");
+    setTimeout(() => { b.textContent = old; b.classList.remove("ok"); }, 1400);
+  }
+  const g = e.target.closest(".dl");
+  if (g) {
+    const old = g.textContent; g.disabled = true; g.textContent = "Kaydediliyor…";
+    if (window.Android) { Android.save("www/" + g.dataset.src, g.dataset.fn, g.dataset.fn.endsWith(".mp4") ? "video/mp4" : "image/jpeg"); g.textContent = "Galeriye kaydedildi ✓"; }
+    else g.textContent = "Sadece uygulamada";
+    setTimeout(() => { g.textContent = old; g.disabled = false; }, 1800);
+    return;
+  }
+  const sh = e.target.closest(".share");
+  if (sh) {
+    const it = DATA.find(x => x.n == sh.dataset.n); const p = sh.dataset.p;
+    const text = p === "yt" ? it.desc : p === "ig" ? it.insta : it.tiktok;
+    if (window.Android) Android.share(p, "www/" + it.video, text, it.title);
+    else { await copy(text); sh.textContent = "Metin kopyalandı (paylaşım sadece uygulamada)"; }
+    return;
+  }
+  const c = e.target.closest(".chip");
+  if (c) { await copy(c.textContent); c.classList.add("ok"); setTimeout(() => c.classList.remove("ok"), 1000); }
+  const tb = e.target.closest(".tabs button");
+  if (tb) { const card = tb.closest(".card"); card.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === tb)); card.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.dataset.p === tb.dataset.p)); }
+  const f = e.target.closest(".filters button");
+  if (f) { document.querySelectorAll(".filters button").forEach(x => x.classList.toggle("on", x === f)); filter = f.dataset.f; render(); }
+  if (e.target.matches(".thumb img")) { const z = document.getElementById("zoom"); z.querySelector("img").src = e.target.src; z.style.display = "flex"; }
+  if (e.target.closest("#zoom")) document.getElementById("zoom").style.display = "none";
+});
+document.addEventListener("change", e => {
+  if (e.target.matches("input[type=checkbox]")) { done[e.target.dataset.n] = e.target.checked; save(); render(); }
+});
+render();
+</script>
+</body>
+</html>
